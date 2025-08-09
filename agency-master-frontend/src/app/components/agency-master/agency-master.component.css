@@ -1,0 +1,458 @@
+/* Global Styles to match the exact UI design */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Component-specific styles start here */
+
+/* Page Header with title left and buttons right */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: #e8f4fd;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px 8px 0 0;
+  margin: 0;
+}
+
+.page-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2c5aa0;
+  margin: 0;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 4px;
+}
+
+.btn {
+  padding: 6px 12px;
+  border: 1px solid #a0a0a0;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: normal;
+  transition: all 0.1s ease;
+  text-align: center;
+  background: #f5f1e8;
+  color: #333;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.btn:hover:not(:disabled) {
+  background: #f7f3ea;
+  border-color: #888;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-add {
+  background: #f5f1e8;
+  border-color: #a0a0a0;
+  color: #333;
+}
+
+.btn-delete {
+  background: #f5f1e8;
+  border-color: #a0a0a0;
+  color: #333;
+}
+
+.btn-list {
+  background: #f5f1e8;
+  border-color: #a0a0a0;
+  color: #333;
+}
+
+/* Main container with light blue gray background - perfect centering */
+.main-container {
+  background: #aabcce;
+  min-height: calc(100vh - 60px);
+  padding: 40px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+/* Form container with elegant shadow - perfectly centered */
+.form-container {
+  width: 100%;
+  max-width: 900px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15), 0 4px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.form-content {
+  background: #d6e7f7;
+  padding: 20px;
+}
+
+/* Form sections */
+.form-section {
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2c5aa0;
+  margin-bottom: 10px;
+  border-bottom: 1px solid #b8d1eb;
+  padding-bottom: 5px;
+}
+
+/* Form rows and inputs */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  font-size: 12px;
+  color: #333;
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+
+.form-control {
+  padding: 8px 10px;
+  border: 1px solid #999;
+  border-radius: 3px;
+  font-size: 13px;
+  background: white;
+  height: 32px;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #2c5aa0;
+  box-shadow: 0 0 0 1px rgba(44, 90, 160, 0.3);
+}
+
+/* Checkbox styling */
+.checkbox-group {
+  flex-direction: row;
+  align-items: center;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: #333;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  margin-right: 6px;
+  transform: scale(1.1);
+  cursor: pointer;
+}
+
+/* Input with lookup button */
+.input-with-button {
+  display: flex;
+  gap: 4px;
+}
+
+.input-with-button .form-control {
+  flex: 1;
+}
+
+.btn-lookup {
+  padding: 6px 10px;
+  background: #f0f0f0;
+  border: 1px solid #999;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/* Company table styling to match the exact image design */
+.company-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border: 1px solid #8b7355;
+  margin-top: 10px;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  table-layout: fixed;
+}
+
+.table-header {
+  background: #e8d5b7;
+  border-bottom: 1px solid #8b7355;
+}
+
+.table-header th {
+  padding: 10px 8px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: #333;
+  border-right: 1px solid #8b7355;
+}
+
+.table-header th:nth-child(1) {
+  width: 20%;
+}
+
+.table-header th:nth-child(2) {
+  width: 20%;
+}
+
+.table-header th:nth-child(3) {
+  width: 40%;
+}
+
+.table-header th:nth-child(4) {
+  width: 20%;
+}
+
+.table-header th:last-child {
+  border-right: none;
+}
+
+.table-row {
+  border-bottom: 1px solid #8b7355;
+  background: white;
+}
+
+.table-row.odd-row {
+  background: #f9f9f9;
+}
+
+.table-cell {
+  padding: 8px;
+  border-right: 1px solid #8b7355;
+  vertical-align: middle;
+}
+
+.table-cell:last-child {
+  border-right: none;
+}
+
+.table-cell.center-align {
+  text-align: center;
+}
+
+.table-input {
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid #8b7355;
+  border-radius: 2px;
+  font-size: 11px;
+  background: white;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.table-input.center-text {
+  text-align: center;
+}
+
+.table-input:focus {
+  outline: none;
+  border-color: #2c5aa0;
+  box-shadow: 0 0 2px rgba(44, 90, 160, 0.3);
+}
+
+/* Input with lookup in table */
+.input-with-lookup {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+}
+
+.input-with-lookup .table-input {
+  flex: 1;
+  max-width: 60px;
+}
+
+.lookup-btn {
+  padding: 4px 6px;
+  background: #f0f0f0;
+  border: 1px solid #8b7355;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.lookup-btn:hover {
+  background: #e0e0e0;
+}
+
+/* Action buttons in table - exact styling from image */
+.actions-cell {
+  text-align: center;
+  vertical-align: middle;
+  width: 150px;
+}
+
+.actions-container {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  align-items: center;
+}
+
+.action-icon-btn {
+  padding: 2px 6px;
+  border: 1px solid #8b7355;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 12px;
+  background: white;
+  min-width: 24px;
+}
+
+.delete-icon {
+  background: #f8d7da;
+  border-color: #f5c6cb;
+  color: #721c24;
+}
+
+.delete-icon:hover {
+  background: #f5c6cb;
+}
+
+.add-row-btn {
+  padding: 4px 8px;
+  background: #d4b5a0;
+  border: 1px solid #c4a590;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 10px;
+  color: #333;
+  font-weight: 500;
+}
+
+.add-row-btn:hover {
+  background: #c4a590;
+}
+
+/* Form actions */
+.form-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #b8d1eb;
+}
+
+.btn-save {
+  background: #d4b5a0;
+  border-color: #c4a590;
+  color: #333;
+  padding: 8px 16px;
+}
+
+.btn-cancel {
+  background: #e0e0e0;
+  border-color: #ccc;
+  color: #333;
+  padding: 8px 16px;
+}
+
+/* Loading and messages */
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  color: #666;
+}
+
+.loading-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #f3f3f3;
+  border-top: 2px solid #2c5aa0;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.alert {
+  padding: 10px 15px;
+  margin: 10px 20px;
+  border-radius: 4px;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.alert-error {
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  color: #721c24;
+}
+
+.alert-success {
+  background-color: #d4edda;
+  border: 1px solid #c3e6cb;
+  color: #155724;
+}
+
+.alert-close {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 10px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .header-container {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .page-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .company-table {
+    font-size: 11px;
+  }
+
+  .action-buttons {
+    justify-content: center;
+  }
+}

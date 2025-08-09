@@ -1,0 +1,229 @@
+<!-- Navbar Component -->
+<app-navbar></app-navbar>
+
+<!-- Loading Indicator -->
+<div *ngIf="isLoading" class="loading-container">
+  <div class="loading-spinner"></div>
+  <span>Loading...</span>
+</div>
+
+<!-- Messages -->
+<div *ngIf="errorMessage" class="alert alert-error">
+  {{ errorMessage }}
+  <button type="button" class="alert-close" (click)="clearMessages()">&times;</button>
+</div>
+
+<div *ngIf="successMessage" class="alert alert-success">
+  {{ successMessage }}
+  <button type="button" class="alert-close" (click)="clearMessages()">&times;</button>
+</div>
+
+<!-- Main Content Container -->
+<div class="main-container">
+  
+  <!-- Agency Master Form with Header -->
+  <div class="form-container">
+    
+    <!-- Agency Master Title and Buttons -->
+    <div class="page-header">
+      <h2 class="page-title">Agency Master</h2>
+      <div class="action-buttons">
+        <button 
+          type="button" 
+          class="btn btn-add" 
+          (click)="onAdd()"
+          [disabled]="isLoading">
+          Add +
+        </button>
+        <button 
+          type="button" 
+          class="btn btn-delete" 
+          (click)="onDelete()"
+          [disabled]="!selectedAgency || isLoading">
+          Delete 🗑
+        </button>
+        <button 
+          type="button" 
+          class="btn btn-list" 
+          (click)="loadAgencies()"
+          [disabled]="isLoading">
+          List ☰
+        </button>
+      </div>
+    </div>
+    
+    <!-- Form Content -->
+    <div class="form-content">
+    <form [formGroup]="agencyForm" (ngSubmit)="onSave()" novalidate>
+      
+      <!-- Agency Master Section -->
+      <div class="form-section">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="agencyCode" class="form-label">Agency Master Code</label>
+            <input 
+              id="agencyCode"
+              type="text" 
+              class="form-control"
+              [class.error]="isFieldInvalid('HPAgency_Code')"
+              formControlName="HPAgency_Code"
+              placeholder="1001"
+              maxlength="100">
+            <div *ngIf="isFieldInvalid('HPAgency_Code')" class="error-message">
+              {{ getFieldError('HPAgency_Code') }}
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="agencyName" class="form-label">Agency Master Name</label>
+            <input 
+              id="agencyName"
+              type="text" 
+              class="form-control"
+              [class.error]="isFieldInvalid('HPAgency_Name')"
+              formControlName="HPAgency_Name"
+              placeholder="Technical/mechanical labour"
+              maxlength="250">
+            <div *ngIf="isFieldInvalid('HPAgency_Name')" class="error-message">
+              {{ getFieldError('HPAgency_Name') }}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activation & Deactivation Section -->
+      <div class="form-section">
+        <h3 class="section-title">Activation & Deactivation</h3>
+        
+        <div class="form-row">
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input 
+                type="checkbox" 
+                [checked]="agencyForm.get('HPAgency_AcDe_Yn')?.value === 'Y'"
+                (change)="onCheckboxChange($event)">
+              Activation & Deactivation Y/N
+            </label>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="acDeCode" class="form-label">Activation & Deactivation Code</label>
+            <div class="input-with-button">
+              <input 
+                id="acDeCode"
+                type="text" 
+                class="form-control"
+                formControlName="HPAgency_AcDe_Code"
+                placeholder="1001"
+                maxlength="100">
+              <button type="button" class="btn-lookup">...</button>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="acDeName" class="form-label">Activation & Deactivation Name</label>
+            <input 
+              id="acDeName"
+              type="text" 
+              class="form-control"
+              formControlName="HPAgency_AcDe_Name"
+              placeholder="No More Using"
+              maxlength="250">
+          </div>
+        </div>
+      </div>
+
+      <!-- Applicable Company Details Section -->
+      <div class="form-section">
+        <h3 class="section-title">Applicable Company Details</h3>
+        
+        <table class="company-table">
+          <thead>
+            <tr class="table-header">
+              <th>Applicable Company SysID</th>
+              <th>Applicable Company Code</th>
+              <th>Applicable Company Name</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody formArrayName="companies">
+            <tr 
+              *ngFor="let company of companiesFormArray.controls; let i = index" 
+              [formGroupName]="i" 
+              class="table-row"
+              [class.odd-row]="i % 2 === 1">
+              
+              <td class="table-cell center-align">
+                <input 
+                  type="number" 
+                  class="table-input center-text"
+                  formControlName="DcpAgency_SingleCo_SysID"
+                  placeholder="1022">
+              </td>
+              
+              <td class="table-cell center-align">
+                <div class="input-with-lookup">
+                  <input 
+                    type="text" 
+                    class="table-input center-text"
+                    formControlName="DcpAgency_SingleCo_Code"
+                    placeholder="8001"
+                    maxlength="100">
+                  <button type="button" class="lookup-btn">...</button>
+                </div>
+              </td>
+              
+              <td class="table-cell">
+                <input 
+                  type="text" 
+                  class="table-input"
+                  formControlName="DcpAgency_SingleCo_Name"
+                  placeholder="Paradise Global Labour Supply"
+                  maxlength="250">
+              </td>
+              
+              <td class="table-cell actions-cell">
+                <div class="actions-container">
+                  <button 
+                    type="button" 
+                    class="action-icon-btn delete-icon"
+                    (click)="onRemoveCompany(i)"
+                    title="Remove Company">
+                    🗑
+                  </button>
+                  <button 
+                    type="button" 
+                    class="add-row-btn"
+                    (click)="onAddCompany()"
+                    title="Add Row">
+                    + Add Row
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Form Actions -->
+      <div class="form-actions">
+        <button 
+          type="submit" 
+          class="btn btn-save"
+          [disabled]="agencyForm.invalid || isLoading">
+          Save
+        </button>
+        <button 
+          type="button" 
+          class="btn btn-cancel"
+          (click)="onCancel()"
+          [disabled]="isLoading">
+          Cancel
+        </button>
+      </div>
+    </form>
+    </div> <!-- Close form-content -->
+  </div> <!-- Close form-container -->
+</div> <!-- Close main-container -->

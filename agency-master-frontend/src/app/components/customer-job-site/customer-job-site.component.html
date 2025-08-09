@@ -1,0 +1,184 @@
+<app-navbar></app-navbar>
+
+<div class="outer-container">
+  <div class="container">
+    <h3 style="text-align: left;">Customer Job Site</h3>
+
+    <div class="header">
+      <!-- Top Button Group -->
+      <div class="button-group">
+        <button (click)="onAdd()" class="custom-button responsive-button">
+          <span>Add</span>
+        </button>
+        <button *ngIf="showDeleteButton" (click)="onDelete()" class="custom-button responsive-button">
+          <span>Delete</span>
+        </button>
+        <button (click)="onList()" class="custom-button responsive-button" *ngIf="showListButton">
+          <span>List</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="form-container">
+      <form [formGroup]="jobSiteForm">
+
+        <!-- Customer Site Code and Name -->
+        <div class="form-row">
+          <div class="form-group col-6">
+            <label>Customer Site Code</label>
+            <input type="text" formControlName="HPCustSite_Code" placeholder="Enter Site Code">
+          </div>
+          <div class="form-group">
+            <label>Customer Site Name</label>
+            <input type="text" formControlName="HPCustSite_Name" placeholder="Enter Site Name">
+          </div>
+        </div>
+
+        <!-- Creation Date -->
+        <div class="form-row">
+          <div class="form-group col-6">
+            <label>Creation Date</label>
+            <input type="date" formControlName="HPCustSite_CreaDate" (change)="onDateChange('HPCustSite_CreaDate', $event)">
+          </div>
+        </div>
+
+        <!-- QR Code and Bar Code Section -->
+        <div class="form-row">
+          <div class="form-group col-6">
+            <label>Site QR Code</label>
+            <br />
+            <img [src]="qrImageUrl" alt="Site QR Code"
+                 style="max-width: 200px; border: 1px solid #ccc; padding: 5px;" />
+            <div style="margin-top: 8px; font-size: 12px; color: #333;">
+              Demo QR Code: <strong>{{ jobSiteForm.get('HPCustSite_QRCode')?.value }}</strong>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Site Bar Code</label>
+            <br />
+            <img [src]="barImageUrl" alt="Site Bar Code"
+                 style="width: 300px; height: 80px; display: block; margin-top: 8px; object-fit: contain; background: white;" />
+            <div style="margin-top: 8px; font-size: 12px; color: #333;">
+              Demo Bar Code: <strong>{{ jobSiteForm.get('HPCustSite_BarCode')?.value }}</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activation & Deactivation Section -->
+        <h5 style="color: #003366;">Activation & Deactivation</h5>
+        <div class="form-row">
+          <div class="form-group">
+            <div class="inline-checkbox">
+              <label>Activation & Deactivation Y/N</label>
+              <input type="checkbox" 
+                     [checked]="jobSiteForm.get('HPCustSite_AcDe_Yn')?.value === 'Y'" 
+                     (change)="onCheckboxChange($event)">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group inline-group col-4">
+            <label>Activation & Deactivation Code</label>
+            <div class="input-with-button">
+              <input type="text" formControlName="HPCustSite_AcDe_Code" placeholder="Code">
+              <button type="button" class="popup-button">...</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Activation & Deactivation Name</label>
+            <input type="text" formControlName="HPCustSite_AcDe_Name" placeholder="Name">
+          </div>
+        </div>
+
+        <!-- Applicable Company Details Table -->
+        <h5 style="color: #003366;">Applicable Company Details</h5>
+        <table class="company-table">
+          <thead>
+            <tr>
+              <th>Applicable Company SysID</th>
+              <th>Applicable Company Code</th>
+              <th>Applicable Company Name</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody formArrayName="applicableCompanyDetails">
+            <tr *ngFor="let company of applicableCompanyDetailsArray.controls; let i = index" [formGroupName]="i">
+              <td style="text-align: center;">
+                <input type="number" formControlName="DcpCustSite_SingleCo_SysID" class="table-input center-text" placeholder="1022">
+              </td>
+              <td style="text-align: center;">
+                <div class="input-with-lookup">
+                  <input type="text" formControlName="DcpCustSite_SingleCo_Code" class="table-input center-text" placeholder="8001">
+                  <button type="button" class="lookup-btn">...</button>
+                </div>
+              </td>
+              <td>
+                <input type="text" formControlName="DcpCustSite_SingleCo_Name" class="table-input" placeholder="Paradise Global Labour Supply">
+              </td>
+              <td style="text-align: center;">
+                <div style="display: flex; justify-content: center; gap: 10px;">
+                  <button type="button" (click)="removeApplicableCompanyRow(i)" class="action-icon-btn delete-icon" title="Remove Company">🗑</button>
+                  <button type="button" (click)="addApplicableCompanyRow()" class="add-row-btn">Add Row</button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Progress Bar -->
+        <div *ngIf="isSaving" class="custom-progressbar">
+          <div class="progress-container">
+            <div class="progress-bar" [style.width.%]="progressValue">
+              {{progressValue}}%
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="button-group fixed-button-group">
+          <button type="button" (click)="onSave()" [disabled]="isSaving" class="custom-button">Save</button>
+          <button type="button" (click)="onCancel()" [disabled]="isSaving" class="custom-button">Cancel</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- List Dialog -->
+<div *ngIf="showList" class="list-dialog">
+  <div class="dialog-content">
+    <div class="dialog-header">
+      <h4>Customer Job Site List</h4>
+      <div class="search-container">
+        <input type="text" [(ngModel)]="searchText" (input)="filterTable()" placeholder="Search...">
+        <button (click)="back()" class="custom-button">Back</button>
+      </div>
+    </div>
+    
+    <div class="dialog-body">
+      <table class="company-table">
+        <thead>
+          <tr>
+            <th>Customer Site SysID</th>
+            <th>Customer Site Code</th>
+            <th>Customer Site Name</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of filteredListData">
+            <td>{{item.HPCustSite_SysID}}</td>
+            <td>{{item.HPCustSite_Code}}</td>
+            <td>{{item.HPCustSite_Name}}</td>
+            <td>
+              <button class="custom-button">Edit</button>
+              <button class="custom-button">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
